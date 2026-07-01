@@ -1,36 +1,34 @@
-import { movies } from "@/data/movies";
+import type { Movie } from "@/types/movie";
+
+import { Skeleton } from "@/components/ui/skeleton";
 
 import MovieCard from "./movie-card";
 
-const MoviesGrid = () => {
+interface Props {
+  movies?: Movie[];
+  isLoading?: boolean;
+  skeletonCount?: number;
+}
+
+const MoviesGrid = ({
+  movies = [],
+  isLoading = false,
+  skeletonCount = 8,
+}: Props) => {
   return (
-    <section className="py-4">
-      <header className="mb-8">
-        <h2 className="text-3xl font-bold">
-          Featured Movies
-        </h2>
-
-        <p className="mt-2 text-muted-foreground">
-          Most popular releases right now.
-        </p>
-      </header>
-
-      <div
-        className="
-          grid
-          gap-6
-          md:grid-cols-2
-          lg:grid-cols-3
-        "
-      >
-        {movies.map((movie) => (
-          <MovieCard
-            key={movie.id}
-            movie={movie}
-          />
-        ))}
-      </div>
-    </section>
+    <div className="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4">
+      {isLoading
+        ? Array.from({ length: skeletonCount }).map((_, index) => (
+            <div key={index} className="space-y-3">
+              <Skeleton className="aspect-2/3 w-full rounded-xl" />
+              <Skeleton className="h-4 w-3/4" />
+              <Skeleton className="h-3 w-1/3" />
+            </div>
+          ))
+        : movies.map((movie) => (
+            <MovieCard key={movie.id} movie={movie} />
+          ))}
+    </div>
   );
 };
 
